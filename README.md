@@ -41,4 +41,3 @@ Recommendations first filter by mood, available minutes, location, company, avai
 - `npm run dev` — local SSR development server.
 - `npm run check` — Astro and TypeScript diagnostics.
 - `npm run build` — production Netlify build.
-
