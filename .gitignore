@@ -3,4 +3,5 @@ dist/
 .astro/
 .env
 .netlify/
+supabase/.temp/
 .DS_Store
