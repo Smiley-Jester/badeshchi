@@ -1,0 +1,37 @@
+---
+import App from '../ui/App';
+import '../styles/global.css';
+
+export const prerender = false;
+
+const knownPaths = new Set([
+  '/',
+  '/explore',
+  '/home',
+  '/favorites',
+  '/history',
+  '/sign-in',
+  '/sign-up',
+  '/reset-password',
+  '/onboarding',
+  '/settings',
+  '/my-activities',
+  '/admin',
+  '/privacy',
+]);
+const pathname = Astro.url.pathname;
+if (!knownPaths.has(pathname) && !pathname.startsWith('/activity/')) {
+  Astro.response.status = 404;
+}
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111b16" />
+    <meta name="description" content="برای لحظه‌ی بعدت، یک کار خوب پیدا کن." />
+    <title>حوصله‌ات سر رفته؟ — یک کار خوب پیدا کن</title>
+  </head>
+  <body><App initialPath={pathname} client:load /></body>
+</html>
